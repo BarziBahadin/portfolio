@@ -1,0 +1,15 @@
+.bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: var(--appbar); padding-inline: 10px; background: oklch(0.31 0.036 172); color: #fff; font: 500 0.9375rem/1.2 var(--ui), 'Trebuchet MS', sans-serif; }
+.bar ul { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.bar a { display: flex; align-items: center; gap: 9px; min-height: 44px; padding-inline: 10px 14px; border-radius: 10px; color: inherit; text-decoration: none; white-space: nowrap; }
+.bar svg { flex: none; }
+.bar a > svg:not([width]) { width: 28px; height: 28px; border-radius: 7px; }
+.bar .back { min-height: 40px; background: oklch(0.96 0.02 100); color: oklch(0.26 0.03 175); font-weight: 600; }
+.bar .back:hover { background: #fff; }
+.bar li a:hover { background: rgb(255 255 255 / 0.12); }
+.bar a[aria-current] { box-shadow: inset 0 -3px oklch(0.86 0.11 80); border-radius: 10px 10px 0 0; }
+.bar a:focus-visible { outline: 3px solid oklch(0.86 0.11 80); outline-offset: 1px; }
+@media (max-width: 460px) {
+  .more { display: none; }
+  .bar { padding-inline: 8px; font-size: 0.875rem; }
+  .bar a { gap: 6px; padding-inline: 7px 9px; }
+}

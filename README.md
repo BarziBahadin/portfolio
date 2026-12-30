@@ -1,102 +1,45 @@
-# Barzi Bahaalddin — Personal Portfolio
+# BarziOS
 
-My personal portfolio website, Data Analyst & IT Engineer. Built with Next.js 16, React 19, Tailwind CSS 4, and TypeScript.
+The portfolio of Barzi Bahaalddin. It opens as a small desktop, and every project is an app on it.
 
-## Live Sections
+![BarziOS, a desktop with project windows open above a dock of app icons](docs/desktop.webp)
 
-| Section | Route | Description |
-|---|---|---|
-| Hero | `/#hero` | Name, title, tagline, CV download, contact CTA |
-| About | `/#about` | Professional summary |
-| Experience | `/#experience` | Work history at Ruyat Technologies + freelance |
-| Skills | `/#skills` | Technical skills, soft skills, languages |
-| Certifications | `/#certifications` | Professional certifications |
-| Education | `/#education` | BSc Computer Engineering, Komar University |
-| Projects | `/#projects` | Selected projects |
-| Research | `/#research` | 3 most recent papers with links |
-| All Papers | `/research` | Full list of 16 academic papers, sortable |
-| Contact | `/#contact` | Contact form / links |
+## What's inside
 
-## Tech Stack
+- **Desktop** (`/`): 11 projects in windows, each with a real screen and real code. There is a Terminal too. Type `help`.
+- **Gallery** (`/gallery`): the same projects on a 3D turntable. Turn a device around to read its code.
+- **Kilim** (`/kilim`): a rug woven from my 2026 commits. Each band is a project, and more rows means more commits.
 
-- **Framework:** Next.js 16 (App Router)
-- **UI:** React 19, Tailwind CSS 4
-- **Icons:** Lucide React
-- **Language:** TypeScript 5
-- **Fonts:** Geist (via `next/font`)
+| Gallery | Kilim |
+|---|---|
+| ![Nightframe on a laptop and an iPhone, on the 3D turntable](docs/gallery.webp) | ![The kilim, with one patterned band for each project](docs/kilim.webp) |
 
-## Project Structure
+The introduction is in English, Kurdish and Arabic. It works on phones and with a keyboard, and animation is off for anyone who asks for reduced motion.
 
-```
-portfolio/
-├── app/
-│   ├── page.tsx            # Home page — assembles all sections
-│   ├── layout.tsx          # Root layout (fonts, metadata)
-│   ├── globals.css         # Global styles
-│   └── research/
-│       └── page.tsx        # Full research papers page
-├── components/
-│   ├── Nav.tsx             # Sticky navigation bar
-│   ├── Hero.tsx            # Landing hero section
-│   ├── About.tsx
-│   ├── Experience.tsx
-│   ├── Skills.tsx
-│   ├── Certifications.tsx
-│   ├── Education.tsx
-│   ├── Projects.tsx
-│   ├── Research.tsx        # Homepage research preview (3 papers)
-│   ├── ResearchCard.tsx    # Reusable paper card with expand/collapse
-│   ├── Contact.tsx
-│   └── Footer.tsx
-├── lib/
-│   └── data.ts             # All site content — edit here to update the site
-├── data/
-│   └── research.json       # Academic papers metadata + PDF paths
-└── public/
-    ├── Barzi_Bahadin.pdf   # CV / Resume
-    └── research/           # PDF files for all academic papers
-```
+## Built with
 
-## Updating Content
+Next.js 16, React 19, TypeScript, three.js and plain CSS. Code samples are coloured by Shiki when the site is built.
 
-All site content lives in two files:
-
-- **`lib/data.ts`** — profile info, experience, skills, certifications, education, and nav links
-- **`data/research.json`** — academic papers (title, abstract, date, PDF path)
-
-### Adding a research paper
-
-1. Place the PDF in `public/research/`
-2. Add an entry to `data/research.json`:
-
-```json
-{
-  "id": "paper-018",
-  "title": "Your Paper Title",
-  "abstract": "Paper abstract text...",
-  "date": "2025-06",
-  "file": "/research/Your Paper Title.pdf"
-}
-```
-
-### Removing a research paper
-
-1. Delete the PDF from `public/research/`
-2. Remove the corresponding entry from `data/research.json`
-
-## Getting Started
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Then open [localhost:3000](http://localhost:3000). For the finished version, run `npm run build` and then `npm run start`.
 
-## Build & Deploy
+## Change it
 
-```bash
-npm run build   # production build
-npm run start   # serve production build locally
-```
+| To change | Open |
+|---|---|
+| Words, projects, jobs, skills, notes | `lib/data.ts` |
+| Project screens and app icons | `public/work/` |
+| Code samples, one file per project | `data/code/` |
+| Commit counts | run `node scripts/commits.mjs`, with the project repos in the folders next to this one |
+| Papers | `data/research.json`, with the PDFs in `public/research/` |
+| Desktop, windows, dock, Terminal | `components/os/` |
+| Gallery | `app/gallery/` |
+| Kilim | `app/kilim/` |
 
+A new project needs an entry in `lib/data.ts`, a screen, a code sample, an icon in `components/os/icons.tsx`, a device in `app/gallery/looks.ts` and a pattern in `app/kilim/weave.ts`.
