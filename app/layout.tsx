@@ -1,33 +1,29 @@
 import type { Metadata } from "next";
+import { Geologica } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
+const latin = Geologica({ subsets: ["latin"], variable: "--ui" });
+
+const title = "Barzi Bahaalddin, software and data";
+const description =
+  "Barzi Bahaalddin builds apps and websites in Kurdish, Arabic and English, and leads customer care at Ruyat Technologies in the Kurdistan Region of Iraq.";
+
 export const metadata: Metadata = {
-  title: "Barzi Bahaalddin — Data Analyst & IT Engineer",
-  description:
-    "Portfolio of Barzi Bahaalddin Abdallah — Data Analyst, IT Engineer, and Computer Engineering graduate based in Kurdistan Region, Iraq.",
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: "%s | Barzi Bahaalddin" },
+  description,
+  openGraph: { title, description, type: "website", siteName: "Barzi Bahaalddin" },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨🏻‍💻</text></svg>" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body style={{ fontFamily: "'Inter', sans-serif" }}>{children}</body>
+    <html lang="en" className={latin.variable} data-scroll-behavior="smooth">
+      <body>
+        <a className="btn skip" href="#main">Skip to content</a>
+        {children}
+      </body>
     </html>
   );
 }
